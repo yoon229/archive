@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고삼보살 — 영상 프로젝트 아카이브</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 먹색(墨) 블랙 & 전통 쪽빛(藍)·청(靑) 팔레트 */
+      --bg-ink: #06080d;
+      --bg-deep: #0b101b;
+      --bg-panel: #101726;
+      --bg-panel-soft: rgba(16, 23, 38, 0.78);
+      --blue-indigo: #1e3a6e;
+      --blue-royal: #2d5aa8;
+      --blue-celadon: #5ca4d6;
+      --blue-frost: #8ec5eb;
+      --blue-glow: rgba(74, 144, 226, 0.22);
+      --hanji-white: #eef2f7;
+      --text-sub: #a9b6c9;
+      --text-muted: #6c7b91;
+      --border-blue: rgba(92, 164, 214, 0.22);
+      --border-strong: rgba(142, 197, 235, 0.45);
+      --seal-red: #9e2a2b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-ink);
+      color: var(--hanji-white);
+      font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+      /* 빗속 먹색과 은은한 쪽빛 그라데이션 + 미세한 전통 창살 격자 패턴 */
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(45, 90, 168, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 85% 42%, rgba(30, 58, 110, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(92, 164, 214, 0.1) 0%, transparent 50%),
+        linear-gradient(rgba(92, 164, 214, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(92, 164, 214, 0.025) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+      background-attachment: fixed;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    video:focus-visible {
+      outline: 2px solid var(--blue-frost);
+      outline-offset: 3px;
+    }
+
+    /* 상단 네비게이션 */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(6, 8, 13, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-blue);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-seal {
+      width: 28px;
+      height: 28px;
+      border: 1.5px solid var(--blue-celadon);
+      display: grid;
+      place-items: center;
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--blue-frost);
+      background: rgba(30, 58, 110, 0.28);
+      position: relative;
+    }
+
+    .brand-seal::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1px solid rgba(142, 197, 235, 0.25);
+    }
+
+    .brand-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: var(--hanji-white);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--text-sub);
+    }
+
+    .nav-links a {
+      transition: color 0.2s;
+      position: relative;
+      padding: 0.25rem 0;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue-frost);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* 1. 상영관 (Hero + 최종 영상) */
+    .screening-hero {
+      padding: 3.25rem 0 4.5rem;
+      border-bottom: 1px solid var(--border-blue);
+    }
+
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      color: var(--blue-celadon);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--blue-celadon);
+    }
+
+    .hero-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--hanji-white);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--text-sub);
+      font-size: 1rem;
+      max-width: 620px;
+      word-break: keep-all;
+    }
+
+    .hero-meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .meta-pill {
+      font-size: 0.78rem;
+      padding: 0.35rem 0.8rem;
+      border: 1px solid var(--border-blue);
+      background: rgba(16, 23, 38, 0.9);
+      color: var(--blue-frost);
+      letter-spacing: 0.04em;
+    }
+
+    /* 전통 액자 프레임 스타일 비디오 플레이어 */
+    .theater-frame {
+      position: relative;
+      background: #030407;
+      border: 1px solid var(--border-strong);
+      padding: 10px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.75),
+        0 0 50px rgba(45, 90, 168, 0.14);
+    }
+
+    .theater-frame::before,
+    .theater-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--blue-frost);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .theater-frame::before {
+      top: -4px;
+      left: -4px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .theater-frame::after {
+      bottom: -4px;
+      right: -4px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .video-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      overflow: hidden;
+    }
+
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+      background: #000;
+    }
+
+    .theater-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.9rem 0.5rem 0.25rem;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .theater-caption-left {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--blue-celadon);
+      box-shadow: 0 0 8px var(--blue-celadon);
+    }
+
+    .source-switch-group {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    .source-btn {
+      background: transparent;
+      border: 1px solid var(--border-blue);
+      color: var(--text-sub);
+      font-family: inherit;
+      font-size: 0.75rem;
+      padding: 0.3rem 0.7rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .source-btn:hover,
+    .source-btn.active {
+      background: var(--blue-indigo);
+      border-color: var(--blue-frost);
+      color: #fff;
+    }
+
+    /* 공통 섹션 스타일 */
+    .story-section {
+      padding: 5rem 0;
+      border-bottom: 1px solid var(--border-blue);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.5rem;
+      align-items: start;
+      margin-bottom: 2.75rem;
+    }
+
+    .hanja-badge {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--border-strong);
+      background: linear-gradient(160deg, rgba(30, 58, 110, 0.45), rgba(6, 8, 13, 0.9));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .hanja-badge::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(92, 164, 214, 0.25);
+    }
+
+    .hanja-char {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--blue-frost);
+      line-height: 1;
+    }
+
+    .hanja-num {
+      font-size: 0.62rem;
+      letter-spacing: 0.15em;
+      color: var(--text-muted);
+      margin-top: 0.2rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.16em;
+      color: var(--blue-celadon);
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: clamp(1.6rem, 3vw, 2.15rem);
+      font-weight: 800;
+      color: var(--hanji-white);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .section-question {
+      margin-top: 0.45rem;
+      font-size: 0.98rem;
+      color: var(--text-sub);
+      font-weight: 300;
+    }
+
+    /* 2. 출발점 그리드 */
+    .origin-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    .panel-card {
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border-blue);
+      padding: 2rem;
+      position: relative;
+    }
+
+    .panel-card-accent {
+      border-top: 2px solid var(--blue-celadon);
+    }
+
+    .panel-label {
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      color: var(--blue-frost);
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      font-weight: 700;
+    }
+
+    .panel-heading {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1rem;
+      word-break: keep-all;
+    }
+
+    .panel-text {
+      color: var(--text-sub);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+      word-break: keep-all;
+    }
+
+    .panel-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .motif-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 1.25rem;
+    }
+
+    .motif-list li {
+      border-left: 2px solid var(--blue-royal);
+      padding-left: 1rem;
+      font-size: 0.92rem;
+      color: var(--text-sub);
+      word-break: keep-all;
+    }
+
+    .motif-list strong {
+      color: var(--hanji-white);
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    .visual-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .still-card {
+      position: relative;
+      border: 1px solid var(--border-blue);
+      overflow: hidden;
+      background: var(--bg-deep);
+      min-height: 200px;
+    }
+
+    .still-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      opacity: 0.9;
+      transition: transform 0.4s ease, opacity 0.3s ease;
+    }
+
+    .still-card:hover img {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    .still-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.25rem 1.15rem 0.95rem;
+      background: linear-gradient(transparent, rgba(6, 8, 13, 0.92) 55%);
+    }
+
+    .still-tag {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--blue-frost);
+      text-transform: uppercase;
+    }
+
+    .still-title {
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: #fff;
+      margin-top: 0.2rem;
+    }
+
+    /* 3. 제작 과정: 방법 + 방향 변화 + 아카이브 */
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .method-step {
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border-blue);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .step-num {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 0.85rem;
+      color: var(--blue-celadon);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .step-title {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    .step-files {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(92, 164, 214, 0.14);
+      font-size: 0.76rem;
+      color: var(--blue-frost);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.5;
+    }
+
+    /* 방향 변화 (Evolution Shifts) */
+    .shift-box {
+      background: linear-gradient(145deg, rgba(16, 23, 38, 0.92), rgba(6, 8, 13, 0.95));
+      border: 1px solid var(--border-strong);
+      padding: 2.25rem 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .shift-box-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .shift-box-title::before {
+      content: "◆";
+      color: var(--blue-celadon);
+      font-size: 0.9rem;
+    }
+
+    .shift-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .shift-item {
+      border: 1px solid var(--border-blue);
+      background: rgba(6, 8, 13, 0.65);
+      padding: 1.35rem;
+    }
+
+    .shift-before {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .shift-arrow {
+      font-size: 0.75rem;
+      color: var(--blue-celadon);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+    }
+
+    .shift-after {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--hanji-white);
+      margin-bottom: 0.6rem;
+      word-break: keep-all;
+    }
+
+    .shift-reason {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+      line-height: 1.65;
+      word-break: keep-all;
+    }
+
+    /* 제작 아카이브 탭 뷰어 (실제 레퍼런스 시트 & 파트별 영상 확인) */
+    .archive-drawer {
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border-blue);
+      padding: 1.75rem;
+    }
+
+    .archive-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-blue);
+    }
+
+    .archive-tabs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 1px solid var(--border-blue);
+      color: var(--text-sub);
+      padding: 0.45rem 1rem;
+      font-size: 0.84rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.active {
+      background: var(--blue-indigo);
+      border-color: var(--blue-frost);
+      color: #fff;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-grid.hidden {
+      display: none;
+    }
+
+    .asset-card {
+      border: 1px solid var(--border-blue);
+      background: var(--bg-deep);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .asset-thumb {
+      aspect-ratio: 16 / 10;
+      background: #04060a;
+      overflow: hidden;
+    }
+
+    .asset-thumb img,
+    .asset-thumb video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .asset-info {
+      padding: 0.85rem 1rem;
+    }
+
+    .asset-name {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--hanji-white);
+      margin-bottom: 0.2rem;
+    }
+
+    .asset-note {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+
+    /* 4. 최종 선택 */
+    .final-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .result-highlight {
+      background: linear-gradient(155deg, rgba(30, 58, 110, 0.35), rgba(11, 16, 27, 0.95));
+      border: 1px solid var(--border-strong);
+      padding: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    .spec-table tr {
+      border-bottom: 1px solid rgba(92, 164, 214, 0.14);
+    }
+
+    .spec-table th {
+      text-align: left;
+      padding: 0.65rem 0;
+      color: var(--blue-frost);
+      font-weight: 500;
+      width: 36%;
+    }
+
+    .spec-table td {
+      padding: 0.65rem 0;
+      color: var(--hanji-white);
+    }
+
+    .reason-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .reason-card {
+      background: var(--bg-panel-soft);
+      border: 1px solid var(--border-blue);
+      padding: 1.5rem;
+      border-left: 3px solid var(--blue-celadon);
+    }
+
+    .reason-title {
+      font-family: 'Nanum Myeongjo', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.45rem;
+    }
+
+    .reason-body {
+      font-size: 0.9rem;
+      color: var(--text-sub);
+      line-height: 1.7;
+      word-break: keep-all;
+    }
+
+    /* 푸터 */
+    footer {
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+    }
+
+    .footer-seal {
+      display: inline-block;
+      padding: 0.25rem 0.85rem;
+      border: 1px solid var(--border-blue);
+      color: var(--blue-celadon);
+      margin-bottom: 0.75rem;
+      font-family: 'Nanum Myeongjo', serif;
+      letter-spacing: 0.12em;
+    }
+
+    /* 반응형 */
+    @media (max-width: 860px) {
+      .origin-grid,
+      .method-grid,
+      .shift-list,
+      .final-grid {
+        grid-template-columns: 1fr;
+      }
+      .visual-stack {
+        grid-template-rows: auto;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links {
+        display: none;
+      }
+      .visual-stack {
+        grid-template-columns: 1fr;
+      }
+      .section-header {
+        grid-template-columns: 1fr;
+        gap: 0.85rem;
+      }
+      .story-section {
+        padding: 3.5rem 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 고정 바 -->
+  <nav class="top-nav" aria-label="주 메뉴">
+    <div class="nav-inner">
+      <a href="#screening" class="brand">
+        <span class="brand-seal" aria-hidden="true">巫</span>
+        <span class="brand-title">고삼보살 · 제작 아카이브</span>
+      </a>
+      <div class="nav-links">
+        <a href="#screening">최종 영상</a>
+        <a href="#origin">출발점</a>
+        <a href="#process">제작 과정</a>
+        <a href="#decision">최종 선택</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- 1. 처음에 영상을 보여주는 상영 영역 -->
+    <section id="screening" class="screening-hero">
+      <div class="hero-head">
+        <div>
+          <div class="hero-kicker">Final Film Archive · A융디자료</div>
+          <h1 class="hero-title">고삼보살</h1>
+          <p class="hero-sub">
+            빗속의 실종 사건과 음산한 골목, 그 어둠을 깨는 10대 여고생 무당의 퓨전 퇴마 액션.
+            생성형 AI 영상 클립과 전통 사물놀이·K-POP 사운드를 결합해 완성한 최종 본편입니다.
+          </p>
+        </div>
+        <div class="hero-meta-pills">
+          <span class="meta-pill">러닝타임 02:39</span>
+          <span class="meta-pill">합본/최종.mp4</span>
+          <span class="meta-pill">오컬트 · 하이틴 액션</span>
+        </div>
+      </div>
+
+      <div class="theater-frame">
+        <div class="video-box">
+          <video id="main-player" controls preload="metadata" poster="./assets/images/bell-awakening.png">
+            <source src="./assets/final.mp4" type="video/mp4">
+            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+          </video>
+        </div>
+        <div class="theater-caption-bar">
+          <div class="theater-caption-left">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="now-playing-label">현재 재생 소스: 최종 합본 마스터 (합본/최종.mp4 · 02:39)</span>
+          </div>
+          <div class="source-switch-group" role="group" aria-label="시퀀스별 재생 전환">
+            <button type="button" class="source-btn active" data-src="./assets/final.mp4" data-poster="./assets/images/bell-awakening.png" data-label="최종 합본 마스터 (합본/최종.mp4 · 02:39)">최종 합본</button>
+            <button type="button" class="source-btn" data-src="./assets/clips/intro.mp4" data-poster="./assets/images/alley-cat.png" data-label="파트 1 · 프롤로그 (합본/인트로총합.mp4)">1. 인트로</button>
+            <button type="button" class="source-btn" data-src="./assets/clips/alley.mp4" data-poster="./assets/images/school.png" data-label="파트 2 · 교실·하교·악귀 (합본/하교,귀신등장.mp4)">2. 하교·악귀</button>
+            <button type="button" class="source-btn" data-src="./assets/clips/exorcism.mp4" data-poster="./assets/images/bell-awakening.png" data-label="파트 3 · 각성·퇴마 (합본/후반부 퇴마.mp4)">3. 퇴마</button>
+            <button type="button" class="source-btn" data-src="./assets/clips/ending.mp4" data-poster="./assets/images/cookie-spirit.png" data-label="파트 4 · 엔딩·쿠키 (합본/엔딩,쿠키.mp4)">4. 엔딩·쿠키</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 출발점 -->
+    <section id="origin" class="story-section">
+      <div class="section-header">
+        <div class="hanja-badge" aria-hidden="true">
+          <span class="hanja-char">始</span>
+          <span class="hanja-num">PART 01</span>
+        </div>
+        <div>
+          <div class="section-eyebrow">Origin & Motivation</div>
+          <h2 class="section-title">출발점</h2>
+          <p class="section-question">무엇에서 아이디어를 얻었고, 왜 이 주제를 골랐나요?</p>
+        </div>
+      </div>
+
+      <div class="origin-grid">
+        <div class="panel-card panel-card-accent">
+          <div class="panel-label">Idea & Why This Theme</div>
+          <h3 class="panel-heading">한국 전통 무속과 MZ세대 감각이 만나는 영화 인트로</h3>
+          <p class="panel-text">
+            한국 전통 무속과 현대적인 MZ세대의 감각을 결합한 영화 인트로 같은 영상입니다.
+            초반에는 우울하고 음산한 분위기를 통해 긴장감을 조성하고, 후반부엔 화려하고 강렬한 분위기로 급격하게 전환되어
+            분위기의 대비와 반전을 통해 관객에게 시각적 쾌감과 강렬한 인상을 전달하고자 했습니다.
+          </p>
+          <p class="panel-text">
+            제22회 미쟝센 단편영화제 최우수 작품상을 수상한 단편영화 <strong>‘월남보살’</strong>에서 많은 아이디어를 얻어,
+            한국 무속의 상징과 10대 수험생의 현실을 결합한 색다른 시선으로 주제를 구체화했습니다.
+          </p>
+          <ul class="motif-list">
+            <li>
+              <strong>한국 무속의 색다른 반전</strong>
+              오방천이 매듭지어진 백팩, 인형 키링이 달린 금빛 방울과 부채, 전통 탈을 쓴 8팔 신장처럼 한국 무속 고유의 상징을 10대 MZ세대의 감각으로 새롭게 비틀어 풀어냈습니다.
+            </li>
+            <li>
+              <strong>분위기의 반전으로 보여주는 유쾌함</strong>
+              우중충하고 음산한 공포 도입부에서 태평소·징·꽹과리가 섞인 강렬한 비트로 급격히 전환되는 대비와 “내일 모의고사거든”이라는 현실 대사를 통해 유쾌한 쾌감을 보여줍니다.
+            </li>
+          </ul>
+        </div>
+
+        <div class="visual-stack">
+          <figure class="still-card">
+            <img src="./assets/images/protagonist.png" alt="교복 위에 오방색 무복을 걸치고 키링이 달린 백팩을 멘 여고생 무당 캐릭터 시트">
+            <figcaption class="still-overlay">
+              <div class="still-tag">Character Concept</div>
+              <div class="still-title">교복 + 오방색 무복 + 삼선 슬리퍼 + 키링 백팩</div>
+            </figcaption>
+          </figure>
+          <figure class="still-card">
+            <img src="./assets/images/fan-bell.png" alt="키링과 비즈 스트랩이 장식된 무당 부채와 방울 소품">
+            <figcaption class="still-overlay">
+              <div class="still-tag">Traditional × MZ Props</div>
+              <div class="still-title">전통 무구(부채·방울)의 10대 커스터마이징</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 제작 과정 -->
+    <section id="process" class="story-section">
+      <div class="section-header">
+        <div class="hanja-badge" aria-hidden="true">
+          <span class="hanja-char">工</span>
+          <span class="hanja-num">PART 02</span>
+        </div>
+        <div>
+          <div class="section-eyebrow">Workflow & Direction Shift</div>
+          <h2 class="section-title">제작 과정</h2>
+          <p class="section-question">어떤 방법을 사용했고, 작업의 방향은 어떻게 달라졌나요?</p>
+        </div>
+      </div>
+
+      <!-- 3단계 제작 파이프라인 -->
+      <div class="method-grid">
+        <article class="method-step">
+          <div class="step-num">STEP 01 · 일관성 설계</div>
+          <h3 class="step-title">캐릭터·장면 레퍼런스 시트 구축</h3>
+          <p class="step-desc">
+            AI 영상 생성에서 인물의 외형과 소품이 흔들리지 않도록 Midjourney 이미지 생성과 편집을 통해 주인공, 8팔 신장, 검은 연기 악귀, 소품 콜라주 및 주요 장면 스틸을 먼저 고정했습니다.
+          </p>
+          <div class="step-files">
+            캐릭터시트레퍼런스/프로필/주인공.png · 신.png · 악귀.png<br>
+            장면/학교풍경씬.png · 단어장 보는 장면.png 등
+          </div>
+        </article>
+
+        <article class="method-step">
+          <div class="step-num">STEP 02 · 멀티 AI 생성 및 보완</div>
+          <h3 class="step-title">단일 툴에서 멀티 AI 모델 활용으로 확장</h3>
+          <p class="step-desc">
+            처음에는 Midjourney와 Runway, MiniMax H3만 사용하다가, 이후 Seedance(씨댄스), Kling(클링) 등 멀티 AI의 다양한 영상 모델을 함께 활용해 보며 장면의 성격과 움직임에 따라 각 모델의 적재적소에 맞는 장단점을 파악하고 조합했습니다. 어색한 컷은 ‘추가장면’ 폴더에서 반복 보완했습니다.
+          </p>
+          <div class="step-files">
+            생성영상/비오는학교.mp4 · 단어장.mp4 · 정답알려줘.mp4<br>
+            추가장면/캔떨어지는장면수정.mp4 · 귀신밀어냄.mp4 · 하굣길.mp4
+          </div>
+        </article>
+
+        <article class="method-step">
+          <div class="step-num">STEP 03 · 사운드 & 합본</div>
+          <h3 class="step-title">퓨전 국악 사운드 결합과 4파트 편집</h3>
+          <p class="step-desc">
+            징·꽹과리 원음 샘플과 커스텀 퓨전 트랙을 얹어 무음 합본과 사운드 버전을 비교 편집한 뒤, 인트로·하교·퇴마·엔딩쿠키 4개 덩어리를 통합해 최종 마스터 영상으로 완성했습니다.
+          </p>
+          <div class="step-files">
+            사운드/Jing_3.wav · Kkwaenggwari · MZ korean shaman.mp3<br>
+            합본/인트로총합 · 하교,귀신등장 · 후반부 퇴마 · 엔딩,쿠키 → 최종.mp4
+          </div>
+        </article>
+      </div>
+
+      <!-- 작업 방향의 변화 -->
+      <div class="shift-box">
+        <h3 class="shift-box-title">작업 진행 중 달라진 방향 (초기 구상 vs 실제 구현)</h3>
+        <div class="shift-list">
+          <div class="shift-item">
+            <div class="shift-before">초기 방식: 미드저니 + 런웨이·미니맥스 단일 조합</div>
+            <div class="shift-arrow">▼ 방향 전환</div>
+            <div class="shift-after">씨댄스·클링 등 멀티 AI 모델 적재적소 활용</div>
+            <p class="shift-reason">
+              처음에는 미드저니와 런웨이, 미니맥스만 사용하다가 씨댄스(Seedance), 클링(Kling) 등 다양한 멀티 AI 모델을 직접 실험해 보면서, 액션·표정·카메라 워킹 등 각 모델이 강점을 보이는 영역과 장단점을 파악해 씬별로 알맞게 배치했습니다.
+            </p>
+          </div>
+
+          <div class="shift-item">
+            <div class="shift-before">초기 방향: 교실 종례에서 곧바로 하교 시작</div>
+            <div class="shift-arrow">▼ 방향 전환</div>
+            <div class="shift-after">스릴러 프롤로그와 실종 뉴스 삽입</div>
+            <p class="shift-reason">
+              비 오는 밤 깨진 거울과 고양이·캔, 그리고 골목을 걷던 여성의 실종 장면을 오프닝에 먼저 배치하고 교실 스마트폰의 ‘실종자 급증 YTN 뉴스’와 영단어(<em>Vanish</em>)를 연결해 초반 공포 몰입도를 크게 높였습니다.
+            </p>
+          </div>
+
+          <div class="shift-item">
+            <div class="shift-before">초기 방향: 후드집업 복장과 일반 불상형 신령</div>
+            <div class="shift-arrow">▼ 방향 전환</div>
+            <div class="shift-after">삼선 슬리퍼 디테일 &amp; 전통 탈 신장</div>
+            <p class="shift-reason">
+              교복 치마 아래 흰 양말과 삼선 슬리퍼라는 한국 학생 특유의 생활감을 강조했고, 신령은 하회탈·각시탈 같은 한국 전통 탈과 8개의 팔을 결합한 독창적 형상(<code>신.png</code>)으로 발전시켰습니다.
+            </p>
+          </div>
+
+          <div class="shift-item">
+            <div class="shift-before">초기 방향: 주인공이 직접 석장과 칼을 휘두름</div>
+            <div class="shift-arrow">▼ 방향 전환</div>
+            <div class="shift-after">방울 각성 후 8팔 신장의 압도적 일격</div>
+            <p class="shift-reason">
+              주인공이 방울을 들어 올리며 빛과 함께 거대한 여래신장을 현현시키고, 신장이 직접 거대한 도끼를 내리쳐 악귀를 제압하는 구도로 스케일을 키웠으며 쿠키 장면도 책상 앞 공부 모드로 현실감을 더했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 실제 자료 아카이브 뷰어 -->
+      <div class="archive-drawer">
+        <div class="archive-top">
+          <div>
+            <div class="panel-label" style="margin-bottom: 0.25rem;">Production Assets Preview</div>
+            <div style="font-size: 0.95rem; color: var(--hanji-white); font-weight: 500;">A융디자료 속 실제 레퍼런스 및 중간 합본 기록</div>
+          </div>
+          <div class="archive-tabs" role="tablist" aria-label="제작 자료 분류">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="tab-sheets">캐릭터 · 소품 시트</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-scenes">장면 스틸 · 연출</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="tab-clips">4단계 합본 클립</button>
+          </div>
+        </div>
+
+        <!-- 탭 1: 캐릭터/소품 시트 -->
+        <div id="tab-sheets" class="gallery-grid">
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/protagonist.png" alt="주인공 레퍼런스 시트"></div>
+            <div class="asset-info">
+              <div class="asset-name">주인공 캐릭터 시트 (주인공.png)</div>
+              <div class="asset-note">빗물에 젖은 헤어, 교복 위 오방색 무복, 삼선 슬리퍼 디테일 고정.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/spirit.png" alt="팔천신장 6면도 시트"></div>
+            <div class="asset-info">
+              <div class="asset-name">수호신 3면도 시트 (신.png)</div>
+              <div class="asset-note">전통 탈과 8개의 팔, 석장·월도·법륜·여의주·열쇠를 쥔 신령 설계.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/demon.png" alt="그림자 악귀 시트"></div>
+            <div class="asset-info">
+              <div class="asset-name">그림자 악귀 시트 (악귀.png)</div>
+              <div class="asset-note">검은 연기 질감의 실루엣과 어둠 속에서 번뜩이는 흰 눈동자 표현.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/backpack.png" alt="키링 장식 백팩 콜라주"></div>
+            <div class="asset-info">
+              <div class="asset-name">백팩 & 오방천 콜라주</div>
+              <div class="asset-note">동물 인형 키링들 틈에 자연스럽게 엮인 오방색 비단천과 매듭 장식.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 2: 장면 스틸 -->
+        <div id="tab-scenes" class="gallery-grid hidden">
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/alley-cat.png" alt="비 내리는 골목과 고양이"></div>
+            <div class="asset-info">
+              <div class="asset-name">프롤로그 골목 (우산과 고양이)</div>
+              <div class="asset-note">차갑고 습한 초반 스릴러 톤을 설정한 도입부 골목 씬.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/news.png" alt="교실 스마트폰 긴급뉴스"></div>
+            <div class="asset-info">
+              <div class="asset-name">긴급뉴스 복선 (어두운 교실)</div>
+              <div class="asset-note">실종자 급증 속보로 교실 내 위기감과 사건의 배경을 압축 전달.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/vocab.png" alt="단어장 보는 장면"></div>
+            <div class="asset-info">
+              <div class="asset-name">단어장 암기 (Inexplicable / Vanish)</div>
+              <div class="asset-note">수험생의 일상과 실종 사건의 키워드를 동시에 겹쳐 보여주는 소품 컷.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><img src="./assets/images/cookie-spirit.png" alt="방 안에서 신을 올려다보는 쿠키 장면"></div>
+            <div class="asset-info">
+              <div class="asset-name">쿠키 엔딩 스틸</div>
+              <div class="asset-note">집 책상에서 공부하다 등 뒤의 수호신에게 정답을 묻는 반전 유머 컷.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 탭 3: 4단계 합본 클립 -->
+        <div id="tab-clips" class="gallery-grid hidden">
+          <div class="asset-card">
+            <div class="asset-thumb"><video controls preload="metadata" src="./assets/clips/intro.mp4"></video></div>
+            <div class="asset-info">
+              <div class="asset-name">01. 인트로총합.mp4</div>
+              <div class="asset-note">비 오는 도시, 깨진 거울, 캔을 건드리는 고양이, 골목의 비명까지 공포 도입부.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><video controls preload="metadata" src="./assets/clips/alley.mp4"></video></div>
+            <div class="asset-info">
+              <div class="asset-name">02. 하교,귀신등장.mp4</div>
+              <div class="asset-note">비 오는 학교와 영단어장, 하굣길 골목에서 실체화하는 그림자 악귀.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><video controls preload="metadata" src="./assets/clips/exorcism.mp4"></video></div>
+            <div class="asset-info">
+              <div class="asset-name">03. 후반부 퇴마.mp4</div>
+              <div class="asset-note">무당방울 각성, 대사, 태평소·트랩 비트와 함께 등장한 8팔 신장의 일격.</div>
+            </div>
+          </div>
+          <div class="asset-card">
+            <div class="asset-thumb"><video controls preload="metadata" src="./assets/clips/ending.mp4"></video></div>
+            <div class="asset-info">
+              <div class="asset-name">04. 엔딩,쿠키.mp4</div>
+              <div class="asset-note">다시 우산을 쓰고 걸어가는 뒷모습과 집 책상 앞 모의고사 정답 질문 쿠키.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 최종 선택 -->
+    <section id="decision" class="story-section" style="border-bottom: none;">
+      <div class="section-header">
+        <div class="hanja-badge" aria-hidden="true">
+          <span class="hanja-char">結</span>
+          <span class="hanja-num">PART 03</span>
+        </div>
+        <div>
+          <div class="section-eyebrow">Final Selection & Rationale</div>
+          <h2 class="section-title">최종 선택</h2>
+          <p class="section-question">어떤 결과를 남겼고, 그 이유는 무엇인가요?</p>
+        </div>
+      </div>
+
+      <div class="final-grid">
+        <div class="result-highlight">
+          <div>
+            <div class="panel-label">Final Deliverable</div>
+            <h3 class="panel-heading">2분 39초 완결형 숏필름 《고삼보살》</h3>
+            <p class="panel-text">
+              개별 AI 생성 클립과 사운드 소스, 수정 컷들을 모두 정제해 하나의 호흡으로 엮은
+              <strong>최종 마스터 영상(<code>합본/최종.mp4</code>)</strong>을 최종 결과물로 남겼습니다.
+              무음 가편집본과 파트별 합본을 거듭 점검해, 공포의 정적에서 퓨전 국악 비트로 넘어가는 전환 타이밍을 날카롭게 맞췄습니다.
+            </p>
+          </div>
+          <table class="spec-table" aria-label="최종 영상 정보">
+            <tr>
+              <th>최종 파일</th>
+              <td>A융디자료/생성영상/합본/최종.mp4</td>
+            </tr>
+            <tr>
+              <th>러닝타임</th>
+              <td>00:02:39 (2분 39초)</td>
+            </tr>
+            <tr>
+              <th>영상 · 오디오</th>
+              <td>MP4 (H.264 / AAC)</td>
+            </tr>
+            <tr>
+              <th>시각 톤</th>
+              <td>레인 블루 &amp; 묵흑(墨黑) → 각성 시 금빛·오방색 대비</td>
+            </tr>
+          </table>
+        </div>
+
+        <div class="reason-cards">
+          <article class="reason-card">
+            <h4 class="reason-title">1. 무거운 오컬트를 이긴 ‘생활 밀착형 리듬’</h4>
+            <p class="reason-body">
+              전통 무속을 다룰 때 흔히 빠지기 쉬운 과도한 비극성 대신, 10대 학생의 가장 현실적인 고민인 ‘내일 모의고사’를 퇴마의 이유이자 엔딩의 웃음 포인트로 확정했습니다. 덕분에 짧은 러닝타임 안에서도 서사의 완급과 캐릭터의 매력이 선명하게 남습니다.
+            </p>
+          </article>
+
+          <article class="reason-card">
+            <h4 class="reason-title">2. 시트 고정과 추가 수정으로 확보한 AI 영상의 연속성</h4>
+            <p class="reason-body">
+              AI 영상 작업의 가장 큰 약점인 컷 간 이질감을 줄이기 위해, 초반부터 캐릭터·소품·신령 시트를 먼저 제작하고 부자연스러운 컷(캔 낙하, 하굣길, 귀신 밀어냄)을 별도로 재생성·교체하는 과정을 끝까지 밀고 나갔습니다.
+            </p>
+          </article>
+
+          <article class="reason-card">
+            <h4 class="reason-title">3. 한국적 도상과 현대 사운드의 조화</h4>
+            <p class="reason-body">
+              하회탈과 천수관음을 결합한 8팔 수호신, 징·꽹과리 원음이 녹아든 K-POP 비트, 그리고 빗속의 청색(Blue) 톤을 끝까지 유지함으로써 ‘전통과 MZ 세대의 공존’이라는 출발점의 질문을 가장 직관적인 시청각 경험으로 남겼습니다.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-seal">고삼보살 · A융디자료 아카이브</div>
+    <p>최종 본편(<code>합본/최종.mp4</code>) 및 생성 영상·레퍼런스 시트 기반 프로젝트 소개 페이지</p>
+  </footer>
+
+  <script>
+    // 상영관 영상 소스 전환 (최종 본편 <-> 4개 파트 클립)
+    const mainPlayer = document.getElementById("main-player");
+    const nowPlayingLabel = document.getElementById("now-playing-label");
+    const sourceButtons = document.querySelectorAll(".source-btn");
+
+    sourceButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        sourceButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        const newSrc = btn.dataset.src;
+        const newPoster = btn.dataset.poster;
+        const newLabel = btn.dataset.label;
+
+        const wasPlaying = !mainPlayer.paused;
+        mainPlayer.pause();
+        mainPlayer.poster = newPoster;
+        mainPlayer.src = newSrc;
+        mainPlayer.load();
+        nowPlayingLabel.textContent = `현재 재생 소스: ${newLabel}`;
+
+        if (wasPlaying) {
+          mainPlayer.play().catch(() => {});
+        }
+      });
+    });
+
+    // 제작 아카이브 탭 전환 (캐릭터 시트 / 장면 스틸 / 합본 클립)
+    const tabButtons = document.querySelectorAll(".tab-btn");
+    const tabPanels = document.querySelectorAll(".archive-drawer .gallery-grid");
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabButtons.forEach((b) => {
+          b.classList.remove("active");
+          b.setAttribute("aria-selected", "false");
+        });
+        btn.classList.add("active");
+        btn.setAttribute("aria-selected", "true");
+
+        const targetId = btn.dataset.tab;
+        tabPanels.forEach((panel) => {
+          if (panel.id === targetId) {
+            panel.classList.remove("hidden");
+          } else {
+            panel.classList.add("hidden");
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
